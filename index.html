@@ -1,289 +1,423 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#102f36">
 <title>Xotira Muzeyi</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
-:root{--dark:#102f36;--teal:#20565a;--gold:#c7a66b;--cream:#f5f0e6;--paper:#fffdf8;--muted:#78847d;--line:#e5e0d5}
+:root{--dark:#142c28;--green:#315b4c;--gold:#c8a56c;--cream:#f4efe5;--paper:#fffdf8}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:#1b383b;font-family:'DM Sans',sans-serif}
-button{font:inherit;cursor:pointer}
-header{height:70px;background:var(--dark);color:#fff8e9;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,6vw,85px);position:sticky;top:0;z-index:5;border-bottom:1px solid #ffffff20}
-.brand{font:600 21px 'Playfair Display';letter-spacing:1px}
-.brand span{color:var(--gold);margin-right:10px}
-.nav{display:flex;gap:25px}
-.nav a{color:#d8e1d8;text-decoration:none;font-size:11px;letter-spacing:1.3px}
-.hero{background:radial-gradient(ellipse at 80% 35%,#c7a66b28,transparent 30%),linear-gradient(120deg,#102f36,#1c5053);color:#fff8ed;padding:78px clamp(22px,9vw,130px);min-height:480px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:30px;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:18px;border:1px solid #d4b77b30;pointer-events:none}
-.eyebrow{color:#d9bc83;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
-h1{font:600 clamp(43px,6vw,72px)/1.05 'Playfair Display';margin:20px 0}
-.hero p{max-width:530px;color:#d2dfd7;line-height:1.8;font-size:14px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.btn{padding:14px 20px;border-radius:3px;font-size:11px;font-weight:700;letter-spacing:.7px;border:1px solid transparent}
-.gold{background:var(--gold);color:#18383a}
-.outline{background:transparent;color:#fff;border-color:#ffffff70}
-.hero-art{display:grid;place-items:center}
-.arch{width:260px;height:290px;border:1px solid #d9bd85;border-bottom:0;border-radius:140px 140px 0 0;display:grid;place-items:center;position:relative}
-.arch:before{content:"";position:absolute;inset:12px 12px 0;border:1px solid #d9bd8544;border-bottom:0;border-radius:130px 130px 0 0}
-.panda{width:190px;filter:drop-shadow(0 14px 12px #071b1d55);position:relative;z-index:1}
-.section{padding:65px clamp(15px,6vw,85px)}
-.intro{text-align:center;max-width:650px;margin:0 auto 32px}
-.intro .eyebrow{color:#9a7c49}
-.intro h2{font:600 clamp(30px,4vw,43px) 'Playfair Display';margin:12px 0}
-.intro p{color:var(--muted);font-size:13px;line-height:1.7}
-.museum{max-width:1150px;margin:auto;background:var(--paper);border:1px solid var(--line);box-shadow:0 20px 55px #183a3a12}
-.museum-head{padding:23px 28px;display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+body{margin:0;background:var(--cream);color:#263b33;font-family:'DM Sans',sans-serif}
+button{cursor:pointer;font:inherit}
+header{background:var(--dark);color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font:600 23px 'Playfair Display';color:#e9d1a4}
+header a{color:white;text-decoration:none;font-size:12px}
+.hero{padding:65px 8%;min-height:420px;display:grid;grid-template-columns:1fr 1fr;align-items:center;background:linear-gradient(120deg,#142c28,#315b4c);color:white}
+.hero h1{font:600 clamp(40px,6vw,68px)/1.1 'Playfair Display';margin:18px 0}
+.hero p{line-height:1.8;color:#dbe4dc;max-width:480px}
+.hero-panda{text-align:center;font-size:140px;filter:drop-shadow(0 15px 18px #0005)}
+.btn{background:var(--gold);border:0;padding:14px 23px;border-radius:5px;font-weight:700;color:#1d3029}
+.section{max-width:1150px;margin:auto;padding:55px 20px}
+.heading{text-align:center;margin-bottom:30px}
+.heading h2{font:600 38px 'Playfair Display'}
+.heading p{color:#829087}
+.museum{background:var(--paper);border:1px solid #e5dccb;border-radius:12px;overflow:hidden;box-shadow:0 12px 35px #0000000c}
+.museum-head{padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #eee6d9}
 .museum-head h3{font:600 24px 'Playfair Display';margin:0}
-.museum-head small{color:var(--muted);font-size:11px}
-.tabs{display:flex;gap:7px}
-.tab{border:0;background:#efeee7;color:#60736a;padding:11px 17px;font-size:11px;font-weight:700}
-.tab.active{background:var(--dark);color:white}
-.layout{display:grid;grid-template-columns:1fr 290px}
-.mainroom{padding:25px;background:#f8f6ef}
-.room{height:220px;position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(90deg,#245a5a0b 1px,transparent 1px),linear-gradient(#245a5a0b 1px,transparent 1px),#e9eee6;background-size:26px 26px;border:1px solid #c9b98f}
-.room:before{content:"";position:absolute;top:18px;width:175px;height:200px;border:1px solid #c4a46d;border-bottom:0;border-radius:100px 100px 0 0}
-.room:after{content:"";position:absolute;bottom:0;height:13px;width:100%;background:#d7c6a4}
-.room-label{position:absolute;top:13px;left:15px;font-size:9px;letter-spacing:2px;color:#728176}
-.room-caption{text-align:center;z-index:1;color:#526a60}
-.room-caption b{display:block;font:600 22px 'Playfair Display'}
-.room-caption span{font-size:10px;letter-spacing:1px}
-.guide{position:absolute;bottom:8px;left:7%;width:78px;z-index:2;transition:left 3s ease;filter:drop-shadow(0 4px 4px #203b3b55)}
-.guide.walk{left:calc(100% - 90px)}
-.path{position:absolute;bottom:25px;left:12%;right:12%;border-top:2px dashed #b79a67}
-.guidebar{display:flex;align-items:center;gap:12px;margin-top:17px}
-.guidebar p{font-size:11px;color:var(--muted);line-height:1.5;flex:1}
-.guidebar strong{display:block;color:#1b383b}
-.walkbtn{background:var(--teal);color:white;border:0;padding:12px 16px;border-radius:3px;font-size:11px;font-weight:700}
-.side{padding:24px 20px;background:#fbf9f2;border-left:1px solid var(--line)}
-.side h4{font:600 18px 'Playfair Display';margin:0 0 5px}
-.hint{font-size:10px;color:var(--muted);line-height:1.6}
-.quota{display:flex;justify-content:space-between;font-size:10px;margin:19px 0 7px}
-.bar{height:5px;background:#e7e3d9}
-.bar i{display:block;height:100%;background:#b99a66;width:0}
-.upload{display:block;text-align:center;border:1px dashed #b9a77f;background:white;color:#385a53;padding:12px 8px;margin-top:9px;font-size:11px;font-weight:700}
+.floors{display:flex;gap:8px}
+.floor-btn{border:0;padding:11px 18px;background:#eeeae0;color:#315b4c;border-radius:5px;font-weight:700}
+.floor-btn.active{background:var(--dark);color:white}
+.layout{display:grid;grid-template-columns:1fr 280px}
+.room-area{padding:22px;background:#f3f0e7}
+.room{height:320px;position:relative;overflow:hidden;border:6px solid #cdb78e;background:linear-gradient(90deg,#315b4c0b 1px,transparent 1px),linear-gradient(#315b4c0b 1px,transparent 1px),#e8e8dc;background-size:28px 28px}
+.room:before{content:"";position:absolute;width:190px;height:250px;left:50%;top:22px;transform:translateX(-50%);border:3px solid #c7a66b;border-bottom:0;border-radius:100px 100px 0 0}
+.room:after{content:"";position:absolute;bottom:0;height:15px;width:100%;background:#cdb78e}
+.room-name{position:absolute;z-index:1;top:16px;width:100%;text-align:center;font-size:10px;letter-spacing:4px;color:#6e806f}
+.panda{position:absolute;z-index:3;width:76px;height:105px;left:45%;top:175px;transition:left .2s,top .2s}
+.panda svg{width:100%;height:100%;filter:drop-shadow(0 5px 4px #0003)}
+.controls{display:grid;grid-template-columns:repeat(3,52px);gap:7px;justify-content:center;margin:17px auto}
+.control{height:45px;border:1px solid #d5c19b;border-radius:8px;background:white;color:#315b4c;font-size:21px;font-weight:bold}
+.control:active{background:var(--gold)}
+.control.center{background:var(--dark);color:white;font-size:15px}
+.side{padding:22px;border-left:1px solid #e8e0d1}
+.side h3{font:600 21px 'Playfair Display'}
+.side p{font-size:12px;line-height:1.6;color:#7d8980}
+.counter{display:flex;justify-content:space-between;font-size:12px;margin:17px 0 7px}
+.progress{height:6px;background:#e9e5dc;border-radius:8px;overflow:hidden}
+.progress div{height:100%;background:var(--gold);width:0}
+.upload{display:block;padding:12px;text-align:center;border:1px dashed #bca578;background:white;color:#315b4c;font-size:12px;font-weight:700;margin-top:12px;cursor:pointer;border-radius:5px}
 .upload input{display:none}
-.music{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
-.music h4{font-size:16px}
-.music audio{width:100%;height:34px;margin-top:10px}
-.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px;margin-top:20px}
-.item{padding:8px;background:white;border:1px solid var(--line);min-width:0}
-.item img,.item video{width:100%;height:90px;object-fit:cover;background:#e9e6de}
-.item div{font-size:10px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.empty{grid-column:1/-1;text-align:center;color:#87918a;border:1px dashed #d7d2c7;padding:22px;font-size:11px}
-.premium{max-width:1150px;margin:22px auto 0;background:#173d42;color:#fff8e9;padding:20px 25px;display:flex;justify-content:space-between;align-items:center;gap:15px}
-.premium h3{font:600 19px 'Playfair Display';margin:0 0 5px}
-.premium p{font-size:10px;color:#c6d6cd;margin:0}
-.premium button{border:1px solid var(--gold);color:#e5c78e;background:transparent;padding:11px 15px;font-size:10px;font-weight:700}
-footer{background:var(--dark);color:#d5dfd7;text-align:center;padding:30px;font-size:10px;letter-spacing:1px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#173d42;color:white;padding:12px 18px;font-size:12px;transition:.2s;z-index:9}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:740px){
-.hero{grid-template-columns:1fr;padding-top:55px}
-.hero-art{height:230px}
-.arch{height:220px;width:205px}
-.panda{width:150px}
-.layout{grid-template-columns:1fr}
-.side{border-left:0;border-top:1px solid var(--line)}
-.museum-head{padding:18px}
-.mainroom{padding:15px}
-.premium{margin:15px;align-items:flex-start;flex-direction:column}
-.premium button{width:100%}
-.nav{gap:12px}
-.nav a{font-size:9px}
-}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:15px;margin-top:24px}
+.exhibit{padding:8px;background:#fff;border:5px solid #cdb78e;box-shadow:0 5px 12px #00000012;min-width:0}
+.exhibit img,.exhibit video{width:100%;height:115px;object-fit:cover;display:block}
+.exhibit p{font-size:11px;text-align:center;margin:9px 0 2px;overflow-wrap:anywhere}
+.remove{display:block;margin:8px auto 2px;border:0;background:#f4e8df;color:#8c4739;padding:5px 9px;font-size:10px;border-radius:4px}
+.empty{grid-column:1/-1;text-align:center;padding:35px 10px;color:#89938b;border:1px dashed #d5cbb9;font-size:12px}
+.music{border-top:1px solid #eee4d5;margin-top:22px;padding-top:15px}
+.music audio{width:100%;margin-top:10px}
+.premium{margin-top:30px;padding:27px;background:linear-gradient(120deg,#142c28,#315b4c);color:white;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.premium h3{font:600 25px 'Playfair Display';margin:0 0 8px}
+.premium p{font-size:12px;color:#dbe4dc;line-height:1.6}
+.premium-settings{display:none;background:white;padding:20px;border-radius:8px;margin-top:15px}
+.premium-settings.show{display:block}
+.premium-settings label{display:block;font-size:13px;margin:12px 0}
+.premium-settings input{max-width:100%}
+footer{text-align:center;padding:28px;background:var(--dark);color:#e5d6ba;font-size:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--dark);color:white;padding:13px 20px;border-radius:7px;display:none;z-index:10;font-size:12px}
+.toast.show{display:block}
+.welcome{position:fixed;inset:0;background:#142c28f5;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}
+.welcome-card{text-align:center;max-width:440px;color:white}
+.welcome-card .animal{font-size:90px}
+.welcome-card h2{font:600 38px 'Playfair Display';color:#e9d1a4}
+.welcome-card p{line-height:1.7;color:#dbe4dc}
+@media(max-width:750px){.hero{grid-template-columns:1fr;text-align:center;padding:45px 20px}.hero-panda{font-size:100px}.hero p{margin:auto}.layout{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid #e8e0d1}.premium{flex-direction:column;align-items:flex-start}.premium button{width:100%}.room{height:290px}}
 </style>
 </head>
 <body>
+
+<div class="welcome" id="welcome">
+ <div class="welcome-card">
+  <div class="animal">🐼</div>
+  <h2>Xotira Muzeyiga xush kelibsiz!</h2>
+  <p>Bu yerda eng qadrli xotiralaringizni saqlang. O‘z muzeyingizni yarating va panda bilan sayr qiling.</p>
+  <button class="btn" onclick="enterMuseum()">MUZEYGA KIRISH</button>
+ </div>
+</div>
+
 <header>
-<div class="brand"><span>✧</span>XOTIRA MUZEYI</div>
-<nav class="nav"><a href="#muzey">MUZEY</a><a href="#imkoniyat">IMKONIYATLAR</a></nav>
+ <div class="logo">✧ XOTIRA MUZEYI</div>
+ <a href="#museum">MUZEYGA KIRISH ↗</a>
 </header>
+
 <section class="hero">
-<div>
-<div class="eyebrow">Sizning xotiralaringiz uchun maxsus makon</div>
-<h1>Qadrli lahzalar<br>abadiy yashaydi.</h1>
-<p>O‘zingizga tegishli xotiralar muzeyini yarating. Suratlar, videolar va sevimli kuylaringizni ikki qavatli shaxsiy makonda jamlang.</p>
-<div class="actions">
-<button class="btn gold" onclick="document.querySelector('#muzey').scrollIntoView({behavior:'smooth'})">MUZEYGA KIRISH ↗</button>
-<button class="btn outline" onclick="document.querySelector('#imkoniyat').scrollIntoView({behavior:'smooth'})">IMKONIYATLAR</button>
-</div>
-</div>
-<div class="hero-art">
-<div class="arch">
-<svg class="panda" viewBox="0 0 220 250" aria-label="Panda">
-<ellipse cx="110" cy="224" rx="60" ry="10" fill="#142b2b" opacity=".2"/>
-<path d="M53 67Q35 18 68 17Q96 17 94 61M126 61Q124 17 152 17Q185 18 167 67" fill="#202829" stroke="#10191a" stroke-width="5"/>
-<ellipse cx="110" cy="120" rx="70" ry="77" fill="#f5f0e6" stroke="#d8d0c1" stroke-width="3"/>
-<ellipse cx="80" cy="108" rx="20" ry="29" transform="rotate(25 80 108)" fill="#202829"/>
-<ellipse cx="140" cy="108" rx="20" ry="29" transform="rotate(-25 140 108)" fill="#202829"/>
-<ellipse cx="83" cy="106" rx="6" ry="8" fill="white"/>
-<ellipse cx="137" cy="106" rx="6" ry="8" fill="white"/>
-<circle cx="84" cy="107" r="3.5"/>
-<circle cx="136" cy="107" r="3.5"/>
-<ellipse cx="110" cy="139" rx="23" ry="16" fill="white"/>
-<path d="M102 133Q110 126 118 133Q117 142 110 143Q103 142 102 133" fill="#202829"/>
-<path d="M110 143Q110 152 100 153M110 143Q110 152 120 153" fill="none" stroke="#202829" stroke-width="2.5" stroke-linecap="round"/>
-<ellipse cx="110" cy="205" rx="55" ry="39" fill="#f5f0e6" stroke="#d8d0c1" stroke-width="3"/>
-<path d="M68 184Q43 182 44 210Q48 234 77 228L92 207M152 184Q177 182 176 210Q172 234 143 228L128 207" fill="#202829"/>
-<path d="M88 184Q110 195 132 184" fill="none" stroke="#c7a66b" stroke-width="4"/>
-</svg>
-</div>
-</div>
+ <div>
+  <div style="color:#d9bc83;letter-spacing:3px;font-size:11px">SIZNING SHAXSIY OLAMINGIZ</div>
+  <h1>Har bir xotira abadiy yashaydi.</h1>
+  <p>Eng qadrli suratlaringiz, videolaringiz va musiqalaringiz uchun o‘zingizga tegishli muzey yarating.</p>
+  <button class="btn" onclick="document.getElementById('museum').scrollIntoView({behavior:'smooth'})">MUZEYGA KIRISH</button>
+ </div>
+ <div class="hero-panda">🐼</div>
 </section>
-<section class="section" id="muzey">
-<div class="intro">
-<div class="eyebrow">Shaxsiy makoningiz</div>
-<h2>O‘z muzeyingizga xush kelibsiz</h2>
-<p>Ikki qavat bo‘ylab xotiralaringizni joylang. Yo‘lboshchi panda sizga yo‘l ko‘rsatadi.</p>
-</div>
-<div class="museum">
-<div class="museum-head">
-<div><h3>Mening Xotira Muzeyim</h3><small>Shaxsiy xotiralar to‘plami</small></div>
-<div class="tabs">
-<button class="tab active" data-floor="1">1-QAVAT</button>
-<button class="tab" data-floor="2">2-QAVAT</button>
-</div>
-</div>
-<div class="layout">
-<div class="mainroom">
-<div class="room">
-<span class="room-label" id="roomLabel">BIRINCHI QAVAT · XOTIRALAR ZALI</span>
-<div class="room-caption"><b id="roomTitle">Xotiralar zali</b><span id="roomSub">SIZNING TARIXINGIZ SHU YERDA</span></div>
-<div class="path"></div>
-<svg class="guide" id="guide" viewBox="0 0 100 120">
-<path d="M20 35Q8 3 28 5Q45 5 43 32M57 32Q55 5 72 5Q93 3 80 35" fill="#202829"/>
-<ellipse cx="50" cy="57" rx="37" ry="40" fill="#f5f0e6" stroke="#cfc8b9" stroke-width="2"/>
-<ellipse cx="35" cy="53" rx="11" ry="16" fill="#202829"/>
-<ellipse cx="65" cy="53" rx="11" ry="16" fill="#202829"/>
-<circle cx="36" cy="53" r="3" fill="white"/>
-<circle cx="64" cy="53" r="3" fill="white"/>
-<ellipse cx="50" cy="69" rx="12" ry="9" fill="white"/>
-<ellipse cx="50" cy="66" rx="5" ry="4" fill="#202829"/>
-<ellipse cx="50" cy="103" rx="29" ry="17" fill="#f5f0e6"/>
-<path d="M28 93Q9 88 12 108Q20 120 38 111M72 93Q91 88 88 108Q80 120 62 111" fill="#202829"/>
-</svg>
-</div>
-<div class="guidebar">
-<p><strong>Panda yo‘lboshchi</strong>Yo‘lni boshlash tugmasini bosing — panda zal bo‘ylab yuradi.</p>
-<button class="walkbtn" id="walk">▶ PANDANI YURGIZISH</button>
-</div>
-<div class="media" id="media"><div class="empty">Hozircha bu qavatda xotiralar yo‘q. O‘ng tomondan fayl qo‘shing.</div></div>
-</div>
-<aside class="side">
-<h4>Xotiralarni qo‘shish</h4>
-<p class="hint">Bepul tarif: har bir muzey uchun 5 ta surat va 5 ta video.</p>
-<div class="quota"><span>Suratlar</span><strong id="photoCount">0 / 5</strong></div>
-<div class="bar"><i id="photoBar"></i></div>
-<label class="upload">＋ SURAT YUKLASH<input type="file" id="photos" accept="image/*" multiple></label>
-<div class="quota"><span>Videolar</span><strong id="videoCount">0 / 5</strong></div>
-<div class="bar"><i id="videoBar"></i></div>
-<label class="upload">＋ VIDEO YUKLASH<input type="file" id="videos" accept="video/*" multiple></label>
-<div class="music">
-<h4>Sevimli musiqangiz</h4>
-<p class="hint">Muzeyingizga o‘zingiz yoqtirgan kuylarni qo‘shing.</p>
-<label class="upload">＋ MUSIQA QO‘SHISH<input type="file" id="musicFile" accept="audio/*" multiple></label>
-<div id="musicList"></div>
-</div>
-</aside>
-</div>
-</div>
-<div class="premium" id="imkoniyat">
-<div><h3>Ko‘proq xotira uchun — Premium</h3><p>Qo‘shimcha joy imkoniyati to‘lov tasdiqlangandan keyin ochiladi.</p></div>
-<button onclick="toast('Premium to‘lovi hozircha ulanmagan. To‘lov tizimi bot va serverga ulanadi.')">PREMIUM HAQIDA</button>
-</div>
+
+<section class="section" id="museum">
+ <div class="heading">
+  <h2>Mening muzeyim</h2>
+  <p>Xotiralaringizni o‘zingiz istagan tartibda joylashtiring.</p>
+ </div>
+
+ <div class="museum">
+  <div class="museum-head">
+   <div><h3>Xotiralar saroyi</h3><small style="color:#879087">Shaxsiy xotiralar makoni</small></div>
+   <div class="floors">
+    <button class="floor-btn active" onclick="changeFloor(1)">ZAL A</button>
+    <button class="floor-btn" onclick="changeFloor(2)">ZAL B</button>
+   </div>
+  </div>
+
+  <div class="layout">
+   <div class="room-area">
+    <div class="room" id="room">
+     <div class="room-name" id="roomName">XOTIRALAR ZALI</div>
+     <div class="panda" id="panda">
+      <svg viewBox="0 0 100 125" aria-label="Panda">
+       <ellipse cx="26" cy="23" rx="15" ry="18" fill="#202726"/>
+       <ellipse cx="74" cy="23" rx="15" ry="18" fill="#202726"/>
+       <ellipse cx="50" cy="43" rx="37" ry="38" fill="#fffdf5" stroke="#d6d1c5" stroke-width="2"/>
+       <ellipse cx="34" cy="43" rx="10" ry="15" transform="rotate(20 34 43)" fill="#202726"/>
+       <ellipse cx="66" cy="43" rx="10" ry="15" transform="rotate(-20 66 43)" fill="#202726"/>
+       <circle cx="36" cy="42" r="3.5" fill="white"/><circle cx="64" cy="42" r="3.5" fill="white"/>
+       <circle cx="37" cy="42" r="1.8" fill="#111"/><circle cx="63" cy="42" r="1.8" fill="#111"/>
+       <ellipse cx="50" cy="56" rx="5" ry="3.5" fill="#202726"/>
+       <path d="M50 59 Q45 66 41 63 M50 59 Q55 66 59 63" stroke="#202726" fill="none" stroke-width="2" stroke-linecap="round"/>
+       <ellipse cx="50" cy="99" rx="29" ry="26" fill="#fffdf5" stroke="#d6d1c5" stroke-width="2"/>
+       <ellipse cx="50" cy="99" rx="14" ry="17" fill="#eeeae0"/>
+       <ellipse cx="22" cy="91" rx="10" ry="18" transform="rotate(-30 22 91)" fill="#202726"/>
+       <ellipse cx="78" cy="91" rx="10" ry="18" transform="rotate(30 78 91)" fill="#202726"/>
+       <ellipse cx="34" cy="119" rx="13" ry="6" fill="#202726"/>
+       <ellipse cx="66" cy="119" rx="13" ry="6" fill="#202726"/>
+      </svg>
+     </div>
+    </div>
+
+    <div style="text-align:center;margin-top:15px">
+     <strong>🐼 Panda boshqaruvi</strong>
+     <p style="font-size:11px;color:#78847c">Pandani tugmalar bilan harakatlantiring.</p>
+     <div class="controls">
+      <div></div><button class="control" onclick="movePanda(0,-20)">↑</button><div></div>
+      <button class="control" onclick="movePanda(-20,0)">←</button>
+      <button class="control center" onclick="resetPanda()">🐼</button>
+      <button class="control" onclick="movePanda(20,0)">→</button>
+      <div></div><button class="control" onclick="movePanda(0,20)">↓</button><div></div>
+     </div>
+    </div>
+
+    <div class="gallery" id="gallery"><div class="empty">Bu zalda hali xotiralar yo‘q.</div></div>
+   </div>
+
+   <aside class="side">
+    <h3>Xotiralarni joylash</h3>
+    <p>Surat va videolaringizni tanlang. Ular ramkada ko‘rinadi.</p>
+
+    <div class="counter"><span>Suratlar</span><strong id="photoCount">0 / 5</strong></div>
+    <div class="progress"><div id="photoProgress"></div></div>
+    <label class="upload">＋ SURAT YUKLASH<input type="file" id="photos" accept="image/*" multiple></label>
+
+    <div class="counter"><span>Videolar</span><strong id="videoCount">0 / 5</strong></div>
+    <div class="progress"><div id="videoProgress"></div></div>
+    <label class="upload">＋ VIDEO YUKLASH<input type="file" id="videos" accept="video/*" multiple></label>
+
+    <div class="music">
+     <h3>Mening musiqam</h3>
+     <p>Muzeyingizga musiqa qo‘shing.</p>
+     <label class="upload">♫ MUSIQA YUKLASH<input type="file" id="musicFile" accept="audio/*" multiple></label>
+     <div id="musicList"></div>
+    </div>
+   </aside>
+  </div>
+ </div>
+
+ <div class="premium">
+  <div>
+   <h3>✧ PREMIUM MUZEY</h3>
+   <p>10 ta surat · 10 ta video · Fon tanlash · Cheklanmagan musiqa</p>
+  </div>
+  <button onclick="showPremium()">PREMIUM SOZLAMALARI</button>
+ </div>
+
+ <div class="premium-settings" id="premiumSettings">
+  <h3>Premium imkoniyatlari</h3>
+  <p style="font-size:12px;color:#78847c">Premium rejimni sinab ko‘rish uchun faollashtiring. Bu hali haqiqiy to‘lov emas.</p>
+  <button class="btn" onclick="activatePremium()">PREMIUMNI SINAB KO‘RISH</button>
+  <div id="premiumOptions" style="display:none">
+   <hr>
+   <strong>Fon tanlash</strong>
+   <label><input type="radio" name="bg" value="#e8e8dc" checked onchange="setBackground(this.value)"> Klassik</label>
+   <label><input type="radio" name="bg" value="#e9dfd0" onchange="setBackground(this.value)"> Bej</label>
+   <label><input type="radio" name="bg" value="#dce8e1" onchange="setBackground(this.value)"> Yashil</label>
+   <label><input type="radio" name="bg" value="#e4e0ed" onchange="setBackground(this.value)"> Binafsha</label>
+  </div>
+ </div>
 </section>
-<footer>XOTIRA MUZEYI · HAR BIR LAHZA QADRLI</footer>
+
+<footer>✧ Xotiralar yo‘qolmaydi — ular abadiy yashaydi. ✧</footer>
 <div class="toast" id="toast"></div>
+
 <script>
-const tg=window.Telegram?.WebApp;
-if(tg){tg.ready();tg.expand();}
-const state={1:{photos:[],videos:[],music:[]},2:{photos:[],videos:[],music:[]}};
-let floor=1;
-const $=id=>document.getElementById(id);
-function toast(msg){
-const el=$('toast');
-el.textContent=msg;
-el.classList.add('show');
-clearTimeout(window.toastTimer);
-window.toastTimer=setTimeout(()=>el.classList.remove('show'),3000);
+const state = {
+  1: [],
+  2: []
+};
+
+let floor = 1;
+let premium = false;
+let pandaX = 45;
+let pandaY = 175;
+let musicUrls = [];
+
+const FREE_PHOTOS = 5;
+const FREE_VIDEOS = 5;
+const PREMIUM_PHOTOS = 10;
+const PREMIUM_VIDEOS = 10;
+
+function enterMuseum(){
+ document.getElementById('welcome').style.display='none';
 }
+
+function showToast(message){
+ const el=document.getElementById('toast');
+ el.textContent=message;
+ el.classList.add('show');
+ setTimeout(()=>el.classList.remove('show'),2500);
+}
+
+function changeFloor(number){
+ floor=number;
+ document.querySelectorAll('.floor-btn').forEach((b,i)=>{
+  b.classList.toggle('active',i===number-1);
+ });
+ document.getElementById('roomName').textContent=number===1?'XOTIRALAR ZALI A':'XOTIRALAR ZALI B';
+ resetPanda();
+ render();
+}
+
+function total(type){
+ return state[1].filter(x=>x.type===type).length+
+        state[2].filter(x=>x.type===type).length;
+}
+
 function render(){
-const s=state[floor];
-const totalPhotos=state[1].photos.length+state[2].photos.length;
-const totalVideos=state[1].videos.length+state[2].videos.length;
-$('photoCount').textContent=`${totalPhotos} / 5`;
-$('videoCount').textContent=`${totalVideos} / 5`;
-$('photoBar').style.width=(totalPhotos/5*100)+'%';
-$('videoBar').style.width=(totalVideos/5*100)+'%';
-const media=$('media');
-media.innerHTML='';
-const all=[...s.photos.map(f=>({f,type:'photo'})),...s.videos.map(f=>({f,type:'video'}))];
-if(!all.length)media.innerHTML='<div class="empty">Hozircha bu qavatda xotiralar yo‘q. O‘ng tomondan fayl qo‘shing.</div>';
-all.forEach(({f,type})=>{
-const card=document.createElement('div');
-card.className='item';
-const url=URL.createObjectURL(f);
-const el=document.createElement(type==='photo'?'img':'video');
-el.src=url;
-if(type==='video')el.controls=true;
-const name=document.createElement('div');
-name.textContent=f.name;
-card.append(el,name);
-media.append(card);
-});
-$('musicList').innerHTML='';
-s.music.forEach(f=>{
-const a=document.createElement('audio');
-a.controls=true;
-a.src=URL.createObjectURL(f);
-$('musicList').append(a);
-});
+ const gallery=document.getElementById('gallery');
+ gallery.innerHTML='';
+ const items=state[floor];
+
+ if(items.length===0){
+  gallery.innerHTML='<div class="empty">Bu zalda hali xotiralar yo‘q.</div>';
+ }
+
+ items.forEach(item=>{
+  const card=document.createElement('div');
+  card.className='exhibit';
+  const media=document.createElement(item.type==='video'?'video':'img');
+  media.src=item.url;
+  if(item.type==='video') media.controls=true;
+  card.appendChild(media);
+
+  const name=document.createElement('p');
+  name.textContent=item.name;
+  card.appendChild(name);
+
+  const remove=document.createElement('button');
+  remove.className='remove';
+  remove.textContent='O‘chirish';
+  remove.onclick=()=>deleteItem(item.id);
+  card.appendChild(remove);
+  gallery.appendChild(card);
+ });
+
+ updateCounters();
 }
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
-floor=Number(b.dataset.floor);
-document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
-$('roomLabel').textContent=floor===1?'BIRINCHI QAVAT · XOTIRALAR ZALI':'IKKINCHI QAVAT · QADRLI LAHZALAR';
-$('roomTitle').textContent=floor===1?'Xotiralar zali':'Qadrli lahzalar';
-$('roomSub').textContent=floor===1?'SIZNING TARIXINGIZ SHU YERDA':'DAVOMIY XOTIRALAR MAKONI';
-$('guide').classList.remove('walk');
-$('walk').textContent='▶ PANDANI YURGIZISH';
-render();
-}));
-$('walk').addEventListener('click',()=>{
-const g=$('guide'),b=$('walk');
-g.classList.remove('walk');
-void g.offsetWidth;
-g.classList.add('walk');
-b.disabled=true;
-b.textContent='PANDA YO‘LDA…';
-setTimeout(()=>{b.disabled=false;b.textContent='↺ YANA YURGIZISH'},3100);
-});
-function addFiles(input,type,limit){
-$(input).addEventListener('change',e=>{
-const files=[...e.target.files];
-const arr=state[floor][type];
-const used=state[1][type].length+state[2][type].length;
-const remaining=limit-used;
-if(remaining<=0){toast(`Bepul tarifdagi ${limit} ta limit to‘ldi.`);e.target.value='';return;}
-const accepted=files.slice(0,remaining);
-arr.push(...accepted);
-if(files.length>remaining)toast(`Faqat ${remaining} ta fayl qo‘shildi. Ko‘proq joy uchun Premium kerak.`);
-render();
-e.target.value='';
-});
+
+function updateCounters(){
+ const maxPhotos=premium?PREMIUM_PHOTOS:FREE_PHOTOS;
+ const maxVideos=premium?PREMIUM_VIDEOS:FREE_VIDEOS;
+ const p=total('photo'),v=total('video');
+
+ document.getElementById('photoCount').textContent=p+' / '+maxPhotos;
+ document.getElementById('videoCount').textContent=v+' / '+maxVideos;
+ document.getElementById('photoProgress').style.width=(p/maxPhotos*100)+'%';
+ document.getElementById('videoProgress').style.width=(v/maxVideos*100)+'%';
 }
-addFiles('photos','photos',5);
-addFiles('videos','videos',5);
-$('musicFile').addEventListener('change',e=>{
-state[floor].music.push(...e.target.files);
-render();
-e.target.value='';
+
+function addFiles(files,type){
+ const max=type==='photo'?(premium?PREMIUM_PHOTOS:FREE_PHOTOS):(premium?PREMIUM_VIDEOS:FREE_VIDEOS);
+ const available=max-total(type);
+
+ if(available<=0){
+  showToast('Limit tugadi. Premium imkoniyatlarini tekshiring.');
+  return;
+ }
+
+ const selected=Array.from(files).filter(file=>
+  type==='photo'?file.type.startsWith('image/'):file.type.startsWith('video/')
+ );
+
+ if(selected.length===0)return;
+
+ const accepted=selected.slice(0,available);
+ accepted.forEach(file=>{
+  state[floor].push({
+   id:crypto.randomUUID(),
+   type,
+   name:file.name,
+   url:URL.createObjectURL(file)
+  });
+ });
+
+ if(selected.length>available) showToast('Limitga yetgan fayllar qo‘shilmadi.');
+ else showToast('Xotira muzeyga joylandi!');
+
+ render();
+}
+
+document.getElementById('photos').addEventListener('change',e=>{
+ addFiles(e.target.files,'photo');
+ e.target.value='';
 });
+
+document.getElementById('videos').addEventListener('change',e=>{
+ addFiles(e.target.files,'video');
+ e.target.value='';
+});
+
+function deleteItem(id){
+ for(const key of [1,2]){
+  const index=state[key].findIndex(x=>x.id===id);
+  if(index!==-1){
+   URL.revokeObjectURL(state[key][index].url);
+   state[key].splice(index,1);
+  }
+ }
+ render();
+ showToast('Xotira o‘chirildi.');
+}
+
+function movePanda(dx,dy){
+ const room=document.getElementById('room');
+ const panda=document.getElementById('panda');
+ const maxX=room.clientWidth-panda.offsetWidth-8;
+ const maxY=room.clientHeight-panda.offsetHeight-8;
+ pandaX=Math.max(0,Math.min(maxX/room.clientWidth*100,pandaX+dx/room.clientWidth*100));
+ pandaY=Math.max(0,Math.min(maxY,pandaY+dy));
+ panda.style.left=pandaX+'%';
+ panda.style.top=pandaY+'px';
+}
+
+function resetPanda(){
+ pandaX=45;
+ pandaY=175;
+ const panda=document.getElementById('panda');
+ panda.style.left=pandaX+'%';
+ panda.style.top=pandaY+'px';
+}
+
+document.addEventListener('keydown',e=>{
+ const keys={
+  ArrowUp:[0,-15],
+  ArrowDown:[0,15],
+  ArrowLeft:[-15,0],
+  ArrowRight:[15,0]
+ };
+ if(keys[e.key]){
+  e.preventDefault();
+  movePanda(...keys[e.key]);
+ }
+});
+
+function showPremium(){
+ document.getElementById('premiumSettings').classList.toggle('show');
+}
+
+function activatePremium(){
+ premium=true;
+ document.getElementById('premiumOptions').style.display='block';
+ updateCounters();
+ showToast('Sinov Premium rejimi faollashdi!');
+}
+
+function setBackground(color){
+ document.getElementById('room').style.backgroundColor=color;
+}
+
+document.getElementById('musicFile').addEventListener('change',e=>{
+ const files=Array.from(e.target.files);
+ const limit=premium?Infinity:1;
+ const available=premium?Infinity:Math.max(0,1-musicUrls.length);
+
+ if(available===0){
+  showToast('Bepul rejimda bitta musiqa mumkin.');
+  e.target.value='';
+  return;
+ }
+
+ files.slice(0,available).forEach(file=>{
+  if(!file.type.startsWith('audio/'))return;
+  const url=URL.createObjectURL(file);
+  musicUrls.push(url);
+
+  const audio=document.createElement('audio');
+  audio.controls=true;
+  audio.src=url;
+  audio.style.display='block';
+
+  document.getElementById('musicList').appendChild(audio);
+ });
+ e.target.value='';
+});
+
+render();
 </script>
 </body>
 </html>
+
