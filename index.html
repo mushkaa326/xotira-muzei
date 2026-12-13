@@ -4,81 +4,215 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>𝓧𝓸𝓽𝓲𝓻𝓪 𝓜𝓾𝔃𝓮𝔂𝓲</title>
+<title>Xotira Muzeyi</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #260b17;
-  color: #f5dfb0;
-  font-family: Georgia, serif;
-  text-align: center;
-}
-header {
-  padding: 25px 15px;
-  border-bottom: 1px solid #b38a45;
-}
-h1 {
-  color: #e5bd75;
-  font-size: 32px;
-}
-main {
-  padding: 55px 20px;
-  max-width: 650px;
-  margin: auto;
-}
-.bear { font-size: 85px; }
-h2 { color: #e5bd75; }
-p { line-height: 1.8; color: #ead9c5; }
-button {
-  background: linear-gradient(135deg,#d7b16c,#a87935);
-  color: #35101d;
-  border: 0;
-  padding: 16px 30px;
-  border-radius: 30px;
-  font-size: 16px;
-  cursor: pointer;
-  font-weight: bold;
-}
-button:hover { transform: scale(1.04); }
-.card {
-  border: 1px solid #a87935;
-  border-radius: 18px;
-  padding: 25px;
-  margin-top: 30px;
-  background: #3a1423;
-}
-footer {
-  padding: 25px;
-  color: #b99a70;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#260b17;color:#f5dfb0;font-family:Georgia,serif}
+header{text-align:center;padding:25px;border-bottom:1px solid #b38a45}
+h1{color:#e5bd75;font-size:30px}
+main{max-width:650px;margin:auto;padding:25px 18px}
+.hero{text-align:center;padding:25px 0}
+.hero-icon{font-size:85px}
+h2{color:#e5bd75}
+p{line-height:1.6;color:#ead9c5}
+.card{background:#3a1423;border:1px solid #a87935;border-radius:18px;padding:22px;margin:18px 0}
+input,select{width:100%;padding:14px;margin:10px 0;background:#260b17;color:#fff;border:1px solid #a87935;border-radius:10px;font-size:16px}
+button{background:linear-gradient(135deg,#e5bd75,#a87935);color:#35101d;border:0;padding:14px 22px;border-radius:25px;font-weight:bold;cursor:pointer;margin:5px}
+.animals{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.animal{font-size:38px;background:#260b17;border:2px solid #79512f;border-radius:14px;padding:12px;cursor:pointer}
+.animal.selected{border-color:#f5cf79;background:#593047}
+button:hover{opacity:.85}
+.hidden{display:none}
+.photo{width:100%;border-radius:12px;margin-top:10px}
+.item{background:#260b17;padding:12px;border-radius:12px;margin:10px 0}
+footer{text-align:center;padding:25px;color:#b99a70}
+small{color:#c7ad8e}
 </style>
 </head>
 <body>
 <header>
-  <h1>𝓧𝓸𝓽𝓲𝓻𝓪 𝓜𝓾𝔃𝓮𝔂𝓲</h1>
-  <p>HAR BIR XOTIRA — ALOHIDA BIR OLAM</p>
+<h1>𝓧𝓸𝓽𝓲𝓻𝓪 𝓜𝓾𝔃𝓮𝔂𝓲</h1>
+<p id="subtitle">HAR BIR XOTIRA — ALOHIDA BIR OLAM</p>
+<select id="language" onchange="changeLanguage()">
+<option value="uz">O‘zbekcha</option>
+<option value="ru">Русский</option>
+<option value="en">English</option>
+</select>
 </header>
 
 <main>
-  <div class="bear">🧸</div>
-  <h2>Xotiralaringizni abadiylashtiring</h2>
-  <p>Eng go‘zal lahzalaringizni saqlang va o‘zingizga xos betakror muzey yarating.</p>
+<section id="welcome">
+<div class="hero">
+<div class="hero-icon">🧸</div>
+<h2 id="welcomeTitle">Xotiralaringizni abadiylashtiring</h2>
+<p id="welcomeText">Eng go‘zal lahzalaringizni saqlang va o‘zingizga xos betakror muzey yarating.</p>
+<button onclick="showCreate()" id="createBtn">＋ MUZEY YARATISH</button>
+</div>
+<div class="card">
+<h2 id="aboutTitle">✨ Xotiralaringiz</h2>
+<p id="aboutText">Bu yerda sizning eng qadrli lahzalaringiz yashaydi.</p>
+</div>
+</section>
 
-  <button onclick="createMuseum()">＋ MUZEY YARATISH</button>
+<section id="creation" class="hidden">
+<div class="card">
+<h2 id="createTitle">🏛 Yangi muzey yaratish</h2>
+<input id="museumName" placeholder="Muzey nomini kiriting">
+<h2 id="animalTitle">🐻 Yordamchingizni tanlang</h2>
+<div class="animals">
+<div class="animal selected" onclick="chooseAnimal(this,'🧸')">🧸</div>
+<div class="animal" onclick="chooseAnimal(this,'🐰')">🐰</div>
+<div class="animal" onclick="chooseAnimal(this,'🐼')">🐼</div>
+<div class="animal" onclick="chooseAnimal(this,'🦊')">🦊</div>
+<div class="animal" onclick="chooseAnimal(this,'🐧')">🐧</div>
+</div>
+<br>
+<button onclick="createMuseum()" id="finishBtn">Muzey yaratish</button>
+<button onclick="goHome()" id="backBtn">Orqaga</button>
+</div>
+</section>
 
-  <div class="card">
-    <h2>✨ Sizning xotiralaringiz</h2>
-    <p>Bu yerda sizning eng qadrli lahzalaringiz yashaydi.</p>
-  </div>
+<section id="museum" class="hidden">
+<div class="card">
+<div class="hero-icon" id="myAnimal">🧸</div>
+<h2 id="myMuseumName"></h2>
+<p id="myMuseumText">Bu sizning shaxsiy xotiralar muzeyingiz!</p>
+<h2 id="galleryTitle">📸 Xotiralar galereyasi</h2>
+<input type="file" id="media" accept="image/*,video/*" multiple>
+<button onclick="uploadMedia()" id="uploadBtn">Yuklash</button>
+<div id="gallery"></div>
+<button onclick="shareMuseum()" id="shareBtn">🔗 Ulashish</button>
+<button onclick="goHome()" id="homeBtn">Bosh sahifa</button>
+</div>
+</section>
 </main>
-
-<footer>© 2026 Xotira Muzeyi</footer>
+<footer>© 2026 Xotira Muzeyi ❤️</footer>
 
 <script>
-function createMuseum() {
-  alert("Xush kelibsiz! Muzey yaratish bo‘limi tez orada ochiladi.");
+let animal="🧸";
+let currentMuseum=null;
+
+const translations={
+uz:{
+subtitle:"HAR BIR XOTIRA — ALOHIDA BIR OLAM",
+welcome:"Xotiralaringizni abadiylashtiring",
+description:"Eng go‘zal lahzalaringizni saqlang va o‘zingizga xos betakror muzey yarating.",
+create:"＋ MUZEY YARATISH",about:"✨ Xotiralaringiz",
+aboutText:"Bu yerda sizning eng qadrli lahzalaringiz yashaydi.",
+newMuseum:"🏛 Yangi muzey yaratish",animal:"🐻 Yordamchingizni tanlang",
+finish:"Muzey yaratish",back:"Orqaga",gallery:"📸 Xotiralar galereyasi",
+upload:"Yuklash",share:"🔗 Ulashish",home:"Bosh sahifa",
+empty:"Avval muzey nomini kiriting!",success:"Muzey yaratildi!",
+myText:"Bu sizning shaxsiy xotiralar muzeyingiz!"
+},
+ru:{
+subtitle:"КАЖДОЕ ВОСПОМИНАНИЕ — ОТДЕЛЬНЫЙ МИР",
+welcome:"Сохраните свои воспоминания навсегда",
+description:"Создайте свой уникальный музей самых дорогих моментов.",
+create:"＋ СОЗДАТЬ МУЗЕЙ",about:"✨ Ваши воспоминания",
+aboutText:"Здесь живут ваши самые дорогие моменты.",
+newMuseum:"🏛 Создание музея",animal:"🐻 Выберите помощника",
+finish:"Создать музей",back:"Назад",gallery:"📸 Галерея воспоминаний",
+upload:"Загрузить",share:"🔗 Поделиться",home:"Главная",
+empty:"Сначала введите название музея!",success:"Музей создан!",
+myText:"Это ваш личный музей воспоминаний!"
+},
+en:{
+subtitle:"EVERY MEMORY IS A WORLD OF ITS OWN",
+welcome:"Keep your memories forever",
+description:"Create your own unique museum of precious moments.",
+create:"＋ CREATE MUSEUM",about:"✨ Your memories",
+aboutText:"Your most precious moments live here.",
+newMuseum:"🏛 Create a museum",animal:"🐻 Choose your helper",
+finish:"Create museum",back:"Back",gallery:"📸 Memory gallery",
+upload:"Upload",share:"🔗 Share",home:"Home",
+empty:"Please enter a museum name!",success:"Museum created!",
+myText:"This is your personal memory museum!"
 }
+};
+
+function t(key){
+return translations[document.getElementById("language").value][key];
+}
+function changeLanguage(){
+let keys={
+subtitle:"subtitle",welcomeTitle:"welcome",welcomeText:"description",
+createBtn:"create",aboutTitle:"about",aboutText:"aboutText",
+createTitle:"newMuseum",animalTitle:"animal",finishBtn:"finish",
+backBtn:"back",galleryTitle:"gallery",uploadBtn:"upload",
+shareBtn:"share",homeBtn:"home",myMuseumText:"myText"
+};
+for(let id in keys)document.getElementById(id).textContent=t(keys[id]);
+}
+function showCreate(){
+document.getElementById("welcome").classList.add("hidden");
+document.getElementById("creation").classList.remove("hidden");
+}
+function goHome(){
+["welcome","creation","museum"].forEach(id=>
+document.getElementById(id).classList.add("hidden"));
+document.getElementById("welcome").classList.remove("hidden");
+}
+function chooseAnimal(el,value){
+document.querySelectorAll(".animal").forEach(a=>a.classList.remove("selected"));
+el.classList.add("selected");
+animal=value;
+}
+function createMuseum(){
+let name=document.getElementById("museumName").value.trim();
+if(!name){alert(t("empty"));return;}
+currentMuseum={name,animal};
+try{localStorage.setItem("myMuseum",JSON.stringify(currentMuseum));}
+catch(e){}
+document.getElementById("myAnimal").textContent=animal;
+document.getElementById("myMuseumName").textContent=name;
+document.getElementById("creation").classList.add("hidden");
+document.getElementById("museum").classList.remove("hidden");
+alert(t("success"));
+}
+function uploadMedia(){
+let files=document.getElementById("media").files;
+if(!files.length)return;
+let gallery=document.getElementById("gallery");
+Array.from(files).forEach(file=>{
+let url=URL.createObjectURL(file);
+let item=document.createElement("div");
+item.className="item";
+let media;
+if(file.type.startsWith("image/")){
+media=document.createElement("img");
+media.className="photo";
+}else if(file.type.startsWith("video/")){
+media=document.createElement("video");
+media.className="photo";
+media.controls=true;
+}else{return;}
+media.src=url;
+item.appendChild(media);
+let caption=document.createElement("p");
+caption.textContent=file.name;
+item.appendChild(caption);
+gallery.appendChild(item);
+});
+}
+function shareMuseum(){
+if(!currentMuseum)return;
+let text=currentMuseum.animal+" "+currentMuseum.name+" — Xotira Muzeyim ❤️";
+if(navigator.share){
+navigator.share({title:currentMuseum.name,text:text}).catch(()=>{});
+}else if(navigator.clipboard){
+navigator.clipboard.writeText(text).then(()=>alert("Nusxalandi!"));
+}else{
+alert(text);
+}
+}
+try{
+let saved=localStorage.getItem("myMuseum");
+if(saved){
+currentMuseum=JSON.parse(saved);
+}
+}catch(e){}
+changeLanguage();
 </script>
 </body>
 </html>
